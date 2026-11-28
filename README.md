@@ -32,8 +32,6 @@ file next to the source containing AT&T-syntax assembly with a `main:` label
 that sets `%eax` and `ret`s. This is the classic "compile a constant to
 assembly" first step.
 
-> ⚠️ Known bug: the assembly template hardcodes `movl $2, %eax` instead of
-> using the captured `{retval}`, so every program currently returns `2`.
 
 ### 2. The lexer (the part worth remembering)
 
@@ -79,15 +77,6 @@ It writes `c/main.s` (codegen) and then prints the token stream:
 
 > Note: the codegen block runs at module top level, so it executes *before*
 > the `__main__` token printer — a run does both steps.
-
-### Known issues / next steps
-
-- Assembly template ignores `{retval}` (always returns 2).
-- `sys,exit(1)` is a typo → should be `sys.exit(1)`.
-- `MISMATCH` and the normal branch in `lex()` do the same thing (dead branch).
-- Top-level `match.group('ret')` crashes if the source doesn't match the regex.
-- Natural next step: a real parser/AST, then codegen that uses the AST instead
-  of a single regex.
 
 ## License
 
