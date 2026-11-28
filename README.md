@@ -32,8 +32,6 @@ file next to the source containing AT&T-syntax assembly with a `main:` label
 that sets `%eax` and `ret`s. This is the classic "compile a constant to
 assembly" first step.
 
-> ⚠️ Known bug: the assembly template hardcodes `movl $2, %eax` instead of
-> using the captured `{retval}`, so every program currently returns `2`.
 
 ### 2. The lexer (the part worth remembering)
 
