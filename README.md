@@ -78,15 +78,6 @@ It writes `c/main.s` (codegen) and then prints the token stream:
 > Note: the codegen block runs at module top level, so it executes *before*
 > the `__main__` token printer — a run does both steps.
 
-### Known issues / next steps
-
-- Assembly template ignores `{retval}` (always returns 2).
-- `sys,exit(1)` is a typo → should be `sys.exit(1)`.
-- `MISMATCH` and the normal branch in `lex()` do the same thing (dead branch).
-- Top-level `match.group('ret')` crashes if the source doesn't match the regex.
-- Natural next step: a real parser/AST, then codegen that uses the AST instead
-  of a single regex.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
